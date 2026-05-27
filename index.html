@@ -369,6 +369,11 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.4rem 3rem;display:
     <p class="together-count" id="together-count">calculating...</p>
   </div>
 
+  <div class="together-timer fade-up" id="dating-wrap">
+    <p class="together-label">we have been together for</p>
+    <p class="together-count" id="dating-count">calculating...</p>
+  </div>
+
   <div class="countdown-wrap" id="countdown">
     <div class="cd-block"><div class="cd-num" id="cd-d">--</div><div class="cd-label">Days</div></div>
     <div class="cd-block"><div class="cd-num" id="cd-h">--</div><div class="cd-label">Hours</div></div>
@@ -938,6 +943,31 @@ function updateTogether(){
 setInterval(updateTogether, 1000);
 updateTogether();
 
+// DATING TIMER counting from 28 September 2025, Austria time (CEST = UTC+2)
+const DATING_START = new Date('2025-09-28T00:00:00+02:00');
+function updateDating(){
+  const now = new Date();
+  const diff = now - DATING_START;
+  const totalSecs = Math.floor(diff / 1000);
+  const h = Math.floor((totalSecs % 86400) / 3600);
+  const m = Math.floor((totalSecs % 3600) / 60);
+  const s = totalSecs % 60;
+
+  // Accurate month + day calculation
+  let y1 = DATING_START.getFullYear(), mo1 = DATING_START.getMonth(), d1 = DATING_START.getDate();
+  let y2 = now.getFullYear(), mo2 = now.getMonth(), d2 = now.getDate();
+  let months = (y2 - y1) * 12 + (mo2 - mo1);
+  let days = d2 - d1;
+  if(days < 0){ months--; const prev = new Date(y2, mo2, 0); days += prev.getDate(); }
+
+  let str = '';
+  if(months > 0) str += `${months} month${months>1?'s':''}, `;
+  str += `${days} day${days!==1?'s':''}, ${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  document.getElementById('dating-count').textContent = str;
+}
+setInterval(updateDating, 1000);
+updateDating();
+
 
 function updateTZ(){
   const now=new Date(),o={hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false};
@@ -1116,6 +1146,7 @@ gsap.timeline()
   .to('.hero-sub',     {opacity:1,y:0,duration:1,             ease:'power3.out'},'-=.7')
   .to('.timezones',    {opacity:1,y:0,duration:.8,            ease:'power3.out'},'-=.6')
   .to('#together-wrap',{opacity:1,y:0,duration:.7,            ease:'power3.out'},'-=.5')
+  .to('#dating-wrap',  {opacity:1,y:0,duration:.7,            ease:'power3.out'},'-=.5')
   .to('#countdown',    {opacity:1,y:0,duration:.8,            ease:'power3.out'},'-=.6')
   .to('#cd-cap',       {opacity:.45,y:0,duration:.6,          ease:'power3.out'},'-=.5');
 
