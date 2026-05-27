@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dashuria Ime — Across Every Star</title>
+<title>Dashuria Ime Across Every Star</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
@@ -76,7 +76,11 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.4rem 3rem;display:
 .btn-arrow{transition:transform .3s;}
 .hero-btn:hover .btn-arrow{transform:translateX(4px);}
 
+.together-timer{text-align:center;margin-bottom:1.6rem;}
 .scroll-hint{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.4rem;opacity:.35;}
+.together-timer{text-align:center;margin-bottom:1.6rem;}
+.together-label{font-size:.58rem;letter-spacing:.3em;text-transform:uppercase;color:var(--beige);opacity:.55;margin-bottom:.4rem;}
+.together-count{font-family:'Cormorant Garamond',serif;font-size:clamp(1rem,2.5vw,1.5rem);font-weight:300;color:var(--blush);letter-spacing:.04em;line-height:1.5;}
 .scroll-line{width:1px;height:38px;background:linear-gradient(to bottom,transparent,var(--beige));animation:scrollPulse 2.2s ease-in-out infinite;}
 @keyframes scrollPulse{0%,100%{opacity:.3;transform:scaleY(.8);}50%{opacity:.9;transform:scaleY(1);}}
 .scroll-text{font-size:.52rem;letter-spacing:.3em;text-transform:uppercase;color:var(--beige);}
@@ -171,7 +175,14 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.4rem 3rem;display:
 .vis-bar:nth-child(1){animation-delay:0s}.vis-bar:nth-child(2){animation-delay:.1s}.vis-bar:nth-child(3){animation-delay:.2s}.vis-bar:nth-child(4){animation-delay:.05s}.vis-bar:nth-child(5){animation-delay:.15s}.vis-bar:nth-child(6){animation-delay:.25s}.vis-bar:nth-child(7){animation-delay:.1s}.vis-bar:nth-child(8){animation-delay:.3s}.vis-bar:nth-child(9){animation-delay:.08s}.vis-bar:nth-child(10){animation-delay:.18s}
 @keyframes visPulse{from{height:4px;}to{height:var(--h,26px);}}
 
-/* FUTURE / PLACES */
+/* 100 REASONS */
+#reasons{padding:8rem 2rem;}
+.reasons-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem;max-width:1000px;margin:0 auto 4rem;}
+.reason-card{background:var(--glass);border:1px solid var(--glass-b);backdrop-filter:blur(8px);border-radius:14px;padding:1.2rem 1.4rem;display:flex;gap:1rem;align-items:flex-start;transition:all .35s;}
+.reason-card:hover{border-color:rgba(196,99,122,.3);background:rgba(139,38,53,.07);transform:translateY(-2px);}
+.r-num{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:300;color:var(--rose);opacity:.5;min-width:2rem;line-height:1.4;}
+.reason-card p{font-size:.82rem;color:var(--beige);line-height:1.75;opacity:.85;}
+.reasons-ending{text-align:center;font-family:'Cormorant Garamond',serif;font-size:clamp(1.2rem,3vw,1.8rem);font-style:italic;font-weight:300;color:var(--blush);max-width:600px;margin:0 auto;line-height:1.6;}
 #future{padding:8rem 2rem;overflow:hidden;}
 .future-inner{max-width:860px;margin:0 auto;}
 .places-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:1.2rem;margin:3rem 0;}
@@ -327,16 +338,17 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.4rem 3rem;display:
     <li><a href="#timeline">Our Story</a></li>
     <li><a href="#letters">Letters</a></li>
     <li><a href="#memories">Memories</a></li>
+    <li><a href="#reasons">30 Reasons</a></li>
     <li><a href="#future">Future</a></li>
   </ul>
 </nav>
 
 <!-- ═══ HERO ═══ -->
 <section id="hero">
-  <p class="hero-eyebrow">16 March 2025 — when everything changed</p>
+  <p class="hero-eyebrow">16 March 2025 when everything changed</p>
   <h1 class="hero-title">Different continents,<br><em>same heart and soul.</em></h1>
   <p class="hero-subtitle">Dashuria Ime</p>
-  <p class="hero-sub">Kuala Lumpur to Graz — 9,273 kilometres of ocean and sky, and yet, every single night, I find my way back to you.</p>
+  <p class="hero-sub">Kuala Lumpur to Graz 9,273 kilometres of ocean and sky, and yet, every single night, I find my way back to you.</p>
 
   <div class="timezones">
     <div class="tz-item">
@@ -350,6 +362,11 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.4rem 3rem;display:
       <span class="tz-time" id="tz-graz">--:--</span>
       <span class="tz-label">Graz, Austria</span>
     </div>
+  </div>
+
+  <div class="together-timer fade-up" id="together-wrap">
+    <p class="together-label">we have known each other for</p>
+    <p class="together-count" id="together-count">calculating...</p>
   </div>
 
   <div class="countdown-wrap" id="countdown">
@@ -367,7 +384,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.4rem 3rem;display:
 <section id="distance">
   <div class="dist-inner">
     <p class="s-eye">The space between us</p>
-    <h2 class="s-title fade-up">9,273 km — and I'd <em style="font-style:italic;color:var(--blush)">cross them all</em></h2>
+    <h2 class="s-title fade-up">9,273 km and I'd <em style="font-style:italic;color:var(--blush)">cross them all</em></h2>
     <p class="s-sub fade-up">Every single kilometre is just another reason I can't wait for the day we stand in the same place.</p>
 
     <div class="map-container fade-up">
@@ -386,7 +403,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.4rem 3rem;display:
 <section id="timeline">
   <p class="s-eye">How we got here</p>
   <h2 class="s-title fade-up">The moments that <em style="font-style:italic;color:var(--blush)">made us</em></h2>
-  <p class="s-sub fade-up">Every beginning, every late-night voice note, every milestone — ours, forever.</p>
+  <p class="s-sub fade-up">Every beginning, every late-night voice note, every milestone ours, forever.</p>
 
   <div class="tl-inner">
     <div class="tl-line"></div>
@@ -395,7 +412,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.4rem 3rem;display:
       <div class="tl-dot"></div>
       <div class="tl-card">
         <span class="tl-emoji">💬</span>
-        <div class="tl-date">16 March 2025 — The Beginning</div>
+        <div class="tl-date">16 March 2025 The Beginning</div>
         <div class="tl-title">The First Hello</div>
         <p class="tl-desc">One small message that quietly changed everything. I didn't know then that this was the start of the best thing in my life.</p>
       </div>
@@ -409,39 +426,17 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.4rem 3rem;display:
         <span class="tl-emoji">🌙</span>
         <div class="tl-date">Early Days</div>
         <div class="tl-title">The First Night Calls</div>
-        <p class="tl-desc">We were so shy. We both said we wouldn't call each other "baby" — and then we both said it anyway, without even realising. We couldn't help it.</p>
+        <p class="tl-desc">We were so shy. We both said we wouldn't say "baby" and then we both said it anyway, completely on accident. Neither of us could help it.</p>
       </div>
-    </div>
-
-    <div class="tl-item">
-      <div class="tl-dot" style="background:var(--gold);box-shadow:0 0 14px var(--gold)"></div>
-      <div class="tl-card">
-        <span class="tl-emoji">🚁</span>
-        <div class="tl-date">The Silliest Night</div>
-        <div class="tl-title">Roblox Obbies — The Helicopter Incident</div>
-        <p class="tl-desc">We were playing an obby and we got completely flung off — and just started spinning and flying around like helicopters. We couldn't stop laughing. Then we went on Dress to Impress and won against literal kids. Genuinely iconic.</p>
-      </div>
-      <div style="flex:1"></div>
     </div>
 
     <div class="tl-item">
       <div class="tl-dot" style="background:var(--blush);box-shadow:0 0 14px var(--blush)"></div>
-      <div style="flex:1"></div>
       <div class="tl-card">
         <span class="tl-emoji">💕</span>
         <div class="tl-date">28 July 2025</div>
         <div class="tl-title">The Question</div>
-        <p class="tl-desc">"You're the best blessing in my life… would you be my girlfriend?" — and everything after that became ours.</p>
-      </div>
-    </div>
-
-    <div class="tl-item">
-      <div class="tl-dot"></div>
-      <div class="tl-card">
-        <span class="tl-emoji">😍</span>
-        <div class="tl-date">14 April 2025 · 14:23 UAE Time</div>
-        <div class="tl-title">You Called Me Handsome</div>
-        <p class="tl-desc">The first time. That exact moment, that exact minute. I don't think I'll ever forget it.</p>
+        <p class="tl-desc">"You're the best blessing in my life… would you be my girlfriend?" and everything after that became ours.</p>
       </div>
       <div style="flex:1"></div>
     </div>
@@ -453,19 +448,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.4rem 3rem;display:
         <span class="tl-emoji">🌹</span>
         <div class="tl-date">7 February 2026</div>
         <div class="tl-title">Valentine's Across the Sky</div>
-        <p class="tl-desc">Not in the same room — but in the same heart. "I can't wait to celebrate it together in person too. I would love to be your valentine."</p>
+        <p class="tl-desc">Not in the same room, but in the same heart. The first Valentine's we spent as each other's even across 9,273 km.</p>
       </div>
-    </div>
-
-    <div class="tl-item">
-      <div class="tl-dot" style="background:var(--blush);box-shadow:0 0 14px var(--blush)"></div>
-      <div class="tl-card">
-        <span class="tl-emoji">💐</span>
-        <div class="tl-date">8 March 2026 — Women's Day</div>
-        <div class="tl-title">The Drawn Bouquet</div>
-        <p class="tl-desc">I drew you a bouquet because I couldn't give you a real one yet. "I can't wait to give you every flower there is — in person."</p>
-      </div>
-      <div style="flex:1"></div>
     </div>
 
     <div class="tl-item">
@@ -482,10 +466,10 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.4rem 3rem;display:
     <div class="tl-item">
       <div class="tl-dot" style="background:var(--blush);box-shadow:0 0 14px var(--blush)"></div>
       <div class="tl-card" style="border-color:rgba(228,160,176,.3)">
-        <span class="tl-emoji">✈️</span>
-        <div class="tl-date">28 September 2026 — Coming Up</div>
+        <span class="tl-emoji">🥂</span>
+        <div class="tl-date">28 September 2026 Coming Up</div>
         <div class="tl-title">Our 1 Year Anniversary</div>
-        <p class="tl-desc">One full year of being yours. I think about celebrating it with you in person every single day — and one day, Inshallah, we will.</p>
+        <p class="tl-desc">One full year of choosing each other, every single day. I think about celebrating it with you in person every day and one day, Inshallah, we will.</p>
       </div>
       <div style="flex:1"></div>
     </div>
@@ -497,68 +481,68 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.4rem 3rem;display:
 <section id="letters">
   <p class="s-eye">Written from my heart</p>
   <h2 class="s-title fade-up">Things I wrote, <em style="font-style:italic;color:var(--blush)">only for you</em></h2>
-  <p class="s-sub fade-up">A few of the real paragraphs I sent you — because some things deserve to be remembered forever.</p>
+  <p class="s-sub fade-up">A few of the real paragraphs I sent you because some things deserve to be remembered forever.</p>
 
   <div class="letters-scroll">
 
     <div class="letter-card">
       <div class="letter-date">28 July 2025 · The Question</div>
-      <p class="letter-body">"You're the best thing that has ever happened to me. You're the best blessing in my life and the biggest smile in my day. You're the most beautiful person I've ever laid my eyes on — not only from the outside, but the inside too. You're so genuine, pure, and ambitious. I love how caring, hardworking and dedicated you are. I know we have some distance between us but honestly you make the distance and the wait worth it. You complete me in every way — my soul and my heart. There are times where I feel like a little kid with you. Words would never be able to properly express how much you mean to me and how strongly I feel about you — but with everything being said, would you accept me as your boyfriend and will you be my girlfriend?"</p>
-      <div class="letter-sig">— with everything I am ♡</div>
+      <p class="letter-body">"You're the best thing that has ever happened to me. You're the best blessing in my life and the biggest smile in my day. You're the most beautiful person I've ever laid my eyes on not only from the outside, but the inside too. You're so genuine, pure, and ambitious. I love how caring, hardworking and dedicated you are. I know we have some distance between us but honestly you make the distance and the wait worth it. You complete me in every way my soul and my heart. There are times where I feel like a little kid with you. Words would never be able to properly express how much you mean to me and how strongly I feel about you but with everything being said, would you accept me as your boyfriend and will you be my girlfriend?"</p>
+      <div class="letter-sig">with everything I am ♡</div>
     </div>
 
     <div class="letter-card">
       <div class="letter-date">1 August 2025 · Girlfriend's Day</div>
-      <p class="letter-body">"I wanted to remind you how amazing you are and how inspirational and motivational you are. You're strong and I appreciate you and everything that you do for me. I am thankful for every moment that I get to have with you. You will always be loved, cared about, and appreciated — not only today, but every day in our lives as long as I am here and breathing. I'm so deeply in love with you. You'll never know how much I actually love you until we meet and you actually see it through my eyes. Every second I just fall more and more in love with you, deeper than I already am."</p>
-      <div class="letter-sig">— mwah ❤️</div>
+      <p class="letter-body">"I wanted to remind you how amazing you are and how inspirational and motivational you are. You're strong and I appreciate you and everything that you do for me. I am thankful for every moment that I get to have with you. You will always be loved, cared about, and appreciated not only today, but every day in our lives as long as I am here and breathing. I'm so deeply in love with you. You'll never know how much I actually love you until we meet and you actually see it through my eyes. Every second I just fall more and more in love with you, deeper than I already am."</p>
+      <div class="letter-sig">mwah ❤️</div>
     </div>
 
     <div class="letter-card">
       <div class="letter-date">16 August 2025 · 5 Months of Knowing Each Other</div>
-      <p class="letter-body">"I love you so much — I'm madly in love with you with who and what you are and everything that you do. I appreciate you so much through everything — your presence, your love and support, although you forced me to go early yesterday LMAO but I know it's for my own good. I honestly can't wait to have so many more months and years together. I have those scenarios in my head that I can't wait to have with you — including for when we meet. I am genuinely so thankful and blessed for having someone as genuine and as pure as you. Every day I wake up feeling so blessed and lucky."</p>
-      <div class="letter-sig">— I love you so so so so so so so so so so much mwah ❤️😚</div>
+      <p class="letter-body">"I love you so much I'm madly in love with you with who and what you are and everything that you do. I appreciate you so much through everything your presence, your love and support, although you forced me to go early yesterday LMAO but I know it's for my own good. I honestly can't wait to have so many more months and years together. I have those scenarios in my head that I can't wait to have with you including for when we meet. I am genuinely so thankful and blessed for having someone as genuine and as pure as you. Every day I wake up feeling so blessed and lucky."</p>
+      <div class="letter-sig">I love you so so so so so so so so so so much mwah ❤️😚</div>
     </div>
 
     <div class="letter-card">
       <div class="letter-date">28 August 2025 · 1 Month Together</div>
-      <p class="letter-body">"Even just getting a good morning from you makes my whole day. There is not a thought I have that doesn't have you in it — even when I send you reels, you're always my first thought when I read or see them. I can't wait for time and months to pass by faster and for us to meet and for the distance to slowly get less and less until we're in the same place together. I believe in us and I love how everything between us is just so natural and beautiful — it never was anything forced."</p>
-      <div class="letter-sig">— I love you so so so so so so so so so much mwah ❤️😚</div>
+      <p class="letter-body">"Even just getting a good morning from you makes my whole day. There is not a thought I have that doesn't have you in it even when I send you reels, you're always my first thought when I read or see them. I can't wait for time and months to pass by faster and for us to meet and for the distance to slowly get less and less until we're in the same place together. I believe in us and I love how everything between us is just so natural and beautiful it never was anything forced."</p>
+      <div class="letter-sig">I love you so so so so so so so so so much mwah ❤️😚</div>
     </div>
 
     <div class="letter-card">
       <div class="letter-date">16 September 2025 · 6 Months of Knowing Each Other</div>
-      <p class="letter-body">"Every moment with you means the whole world to me — even if it's just a few seconds. Knowing that you're healthy and happy is my happiness and my comfort. One of the most attractive things about you is how ambitious, hardworking, caring, and dedicated you are. You inspire me to be a better person — not just for myself, but for us. Through everything, ups and downs, I support you and I love you through all of them. Happy 6 months — the best 184 days I have ever lived in my life."</p>
-      <div class="letter-sig">— always yours ♡</div>
+      <p class="letter-body">"Every moment with you means the whole world to me even if it's just a few seconds. Knowing that you're healthy and happy is my happiness and my comfort. One of the most attractive things about you is how ambitious, hardworking, caring, and dedicated you are. You inspire me to be a better person not just for myself, but for us. Through everything, ups and downs, I support you and I love you through all of them. Happy 6 months the best 184 days I have ever lived in my life."</p>
+      <div class="letter-sig">always yours ♡</div>
     </div>
 
     <div class="letter-card">
       <div class="letter-date">28 September 2025 · 2 Month Anniversary</div>
-      <p class="letter-body">"You're my home. You've brought love and peace to my heart. When I think of you I get a rush — I just sit there and start daydreaming about you and us. Those months that we have talked in are genuinely the happiest months I've ever had. I really do want to not only spend this year with you but the next and the next and the next until infinity — and not only on distance but in person too. My heart as in your heart, since it's yours now — but you know what I mean, wink wink. Everything will be okay and we will get through it together."</p>
-      <div class="letter-sig">— happy 2nd anniversary to us, MWAH ❤️</div>
+      <p class="letter-body">"You're my home. You've brought love and peace to my heart. When I think of you I get a rush I just sit there and start daydreaming about you and us. Those months that we have talked in are genuinely the happiest months I've ever had. I really do want to not only spend this year with you but the next and the next and the next until infinity and not only on distance but in person too. My heart as in your heart, since it's yours now but you know what I mean, wink wink. Everything will be okay and we will get through it together."</p>
+      <div class="letter-sig">happy 2nd anniversary to us, MWAH ❤️</div>
     </div>
 
     <div class="letter-card">
       <div class="letter-date">16 October 2025 · 7 Months of Knowing Each Other</div>
-      <p class="letter-body">"This isn't just a day — it's the day I met the love of my life, which is you, obviously. I will forever appreciate everything you do for me and us, and the way you fight for us even in difficult situations. I am genuinely proud of you for everything you do. I can't wait to celebrate it all with you next to you and show you how much I'm so in love with you — not only through words but actions. I can't wait for millions of months and years next to you, with you, through it all."</p>
-      <div class="letter-sig">— happy 7th month to us, mwah ❤️</div>
+      <p class="letter-body">"This isn't just a day it's the day I met the love of my life, which is you, obviously. I will forever appreciate everything you do for me and us, and the way you fight for us even in difficult situations. I am genuinely proud of you for everything you do. I can't wait to celebrate it all with you next to you and show you how much I'm so in love with you not only through words but actions. I can't wait for millions of months and years next to you, with you, through it all."</p>
+      <div class="letter-sig">happy 7th month to us, mwah ❤️</div>
     </div>
 
     <div class="letter-card">
       <div class="letter-date">28 October 2025 · 3 Month Anniversary</div>
-      <p class="letter-body">"Even as I write this, my heart just beats faster with every thought of you. Knowing that you're my person — the one for me, the one I really want to spend my whole life with and marry one day. My day starts only when you text me. That's when I get so much happiness and excitement to text the love of my life."</p>
-      <div class="letter-sig">— can't wait to cuddle you and give you so many kisses ❤️</div>
+      <p class="letter-body">"Even as I write this, my heart just beats faster with every thought of you. Knowing that you're my person the one for me, the one I really want to spend my whole life with and marry one day. My day starts only when you text me. That's when I get so much happiness and excitement to text the love of my life."</p>
+      <div class="letter-sig">can't wait to cuddle you and give you so many kisses ❤️</div>
     </div>
 
     <div class="letter-card">
       <div class="letter-date">16 March 2026 · One Year of Knowing Each Other</div>
-      <p class="letter-body">"If lifetimes exist then every time I would want to have you next to me. I love your kindness, your patience, your caring, your intelligence, your beauty inside and out, your voice, your hardwork, how good of a daughter and sister you are — and also how you cook, I'm really amazed by you. You make everything so much better in every way. You're part of my soul."</p>
-      <div class="letter-sig">— happy 1 year, love of my life ❤️❤️</div>
+      <p class="letter-body">"If lifetimes exist then every time I would want to have you next to me. I love your kindness, your patience, your caring, your intelligence, your beauty inside and out, your voice, your hardwork, how good of a daughter and sister you are and also how you cook, I'm really amazed by you. You make everything so much better in every way. You're part of my soul."</p>
+      <div class="letter-sig">happy 1 year, love of my life ❤️❤️</div>
     </div>
 
     <div class="letter-card">
       <div class="letter-date">16 May 2026 · 1 Year & 2 Months</div>
-      <p class="letter-body">"I love everything about you — from your hair to your eyes to your lips to your heart to your soul. I love your voice and how cute and soft you are with me. I'm perfect with you and you're everything that's perfect for me. I can't wait to sleep and wake up to your voice, and all of the cuddles and kisses. I love you so much, my heart."</p>
-      <div class="letter-sig">— mwah ❤️❤️</div>
+      <p class="letter-body">"I love everything about you from your hair to your eyes to your lips to your heart to your soul. I love your voice and how cute and soft you are with me. I'm perfect with you and you're everything that's perfect for me. I can't wait to sleep and wake up to your voice, and all of the cuddles and kisses. I love you so much, my heart."</p>
+      <div class="letter-sig">mwah ❤️❤️</div>
     </div>
 
   </div>
@@ -573,39 +557,39 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.4rem 3rem;display:
   <div class="mem-grid">
     <div class="mem-card fade-up">
       <span class="mem-emoji">🚁</span>
-      <div class="mem-title">The Helicopter Moment</div>
-      <p class="mem-note">We got completely flung off an obby and just started flying around like helicopters together. I don't think I've ever laughed like that.</p>
+      <div class="mem-title">The Helicopter Incident</div>
+      <p class="mem-note">We got flung off an obby and just started spinning around like helicopters. I've never laughed that hard in my life.</p>
     </div>
     <div class="mem-card fade-up">
       <span class="mem-emoji">👗</span>
       <div class="mem-title">Dress to Impress Champions</div>
-      <p class="mem-note">We won every single game. Undefeated. Because we're just better — and that's a fact.</p>
+      <p class="mem-note">We won every single game. Undefeated. Because we're just better and that's a fact.</p>
     </div>
     <div class="mem-card fade-up">
       <span class="mem-emoji">🤫</span>
       <div class="mem-title">"We Won't Say Baby"</div>
-      <p class="mem-note">We were so shy. We agreed not to say it. And then we both said it anyway — completely on accident. Neither of us could help it.</p>
-    </div>
-
-    <div class="mem-card fade-up">
-      <span class="mem-emoji">🚗</span>
-      <div class="mem-title">The Driving Disagreement</div>
-      <p class="mem-note">"I don't agree with you on one thing — driving dangerously. You need to stay safe for me, obviously." Still very much valid.</p>
+      <p class="mem-note">We agreed not to. And then we both said it anyway, completely on accident, almost at the same time. Neither of us could help it.</p>
     </div>
     <div class="mem-card fade-up">
       <span class="mem-emoji">😍</span>
-      <div class="mem-title">14 April · 14:23</div>
-      <p class="mem-note">The exact moment you called me handsome for the first time. That minute lives in my head rent-free and always will.</p>
+      <div class="mem-title">14 April · 14:23 UAE</div>
+      <p class="mem-note">The exact moment you called me handsome for the first time. That minute is saved permanently in my brain.</p>
+    </div>
+    <div class="mem-card fade-up">
+      <span class="mem-emoji">🚗</span>
+      <div class="mem-title">The Driving Disagreement</div>
+      <p class="mem-note">"You need to drive safely for me, obviously." I stand by this completely and always will.</p>
     </div>
     <div class="mem-card fade-up">
       <span class="mem-emoji">💍</span>
       <div class="mem-title">I Already Browse Rings</div>
-      <p class="mem-note">"I always look at ring ideas and imagine how it would be when I propose." It's not even a question of if — only when.</p>
+      <p class="mem-note">It's not even a question of if. Only when, only how perfect it has to be, only you.</p>
     </div>
+
     <div class="mem-card fade-up">
       <span class="mem-emoji">💐</span>
-      <div class="mem-title">I Drew You Flowers</div>
-      <p class="mem-note">On Women's Day I drew you a bouquet because I couldn't give you a real one yet. One day I'll give you every flower there is.</p>
+      <div class="mem-title">The First Real Flowers</div>
+      <p class="mem-note">18 April the first flowers I ever got you. The first of many. One day it'll be every flower there is, in person.</p>
     </div>
   </div>
 </section>
@@ -615,7 +599,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.4rem 3rem;display:
   <div class="fav-inner">
     <p class="s-eye">A little portrait of you</p>
     <h2 class="s-title fade-up">Everything that is <em style="font-style:italic;color:var(--blush)">you</em></h2>
-    <p class="s-sub fade-up">The details I pay attention to — because you are worth memorising.</p>
+    <p class="s-sub fade-up">The details I pay attention to because you are worth memorising.</p>
 
     <div class="fav-grid">
       <div class="fav-card fade-up">
@@ -665,27 +649,73 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.4rem 3rem;display:
     </div>
     <div class="music-title">Песня для жены</div>
     <div class="music-artist">HammAli</div>
-    <div class="music-lang">— "A Song for My Wife" —</div>
+    <div class="music-lang">"A Song for My Wife"</div>
     <a class="play-link" href="https://youtu.be/tCxyov62cq0?si=E3zMXVSFCIIV2XnU" target="_blank" onclick="document.getElementById('vinyl').classList.add('playing')">
       <span class="play-link-icon">▶</span>
       <span>Play Our Song</span>
     </a>
-    <p class="music-note">opens on YouTube — our song ♡</p>
+    <p class="music-note">opens on YouTube, our song ♡</p>
   </div>
 </section>
 
-<!-- ═══ FUTURE ═══ -->
+<!-- ═══ 30 REASONS ═══ -->
+<section id="reasons">
+  <p class="s-eye">from my own words</p>
+  <h2 class="s-title fade-up">30 reasons I love <em style="font-style:italic;color:var(--blush)">you</em></h2>
+  <p class="s-sub fade-up">I could write forever. But these 30 are real — every single one came straight from my heart.</p>
+
+  <div class="reasons-grid fade-up">
+    <div class="reason-card"><span class="r-num">01</span><p>You are the most genuine and pure person I have ever met. In this generation, that is everything.</p></div>
+    <div class="reason-card"><span class="r-num">02</span><p>How ambitious you are. You have goals and you chase them and watching that is one of the most attractive things about you.</p></div>
+    <div class="reason-card"><span class="r-num">03</span><p>How caring and dedicated you are, not just with me but with everything and everyone around you.</p></div>
+    <div class="reason-card"><span class="r-num">04</span><p>You inspire me to be a better person, not just for myself but for us. You do that without even trying.</p></div>
+    <div class="reason-card"><span class="r-num">05</span><p>Your patience. With me, with life, with everything. I notice it and I am grateful for it every day.</p></div>
+    <div class="reason-card"><span class="r-num">06</span><p>How you understand and respect me in a way I have genuinely never experienced before.</p></div>
+    <div class="reason-card"><span class="r-num">07</span><p>The way you fight for us even when it is difficult. You never walk away and that means more than I can say.</p></div>
+    <div class="reason-card"><span class="r-num">08</span><p>How good of a daughter and sister you are to your family. Seeing that tells me everything I need to know about who you are.</p></div>
+    <div class="reason-card"><span class="r-num">09</span><p>Your intelligence. The way your mind works genuinely amazes me every time.</p></div>
+    <div class="reason-card"><span class="r-num">10</span><p>Your classiness. The way you carry yourself is effortless and it is something I admire every single day.</p></div>
+    <div class="reason-card"><span class="r-num">11</span><p>The way you make me feel like a little kid. Light, happy, free. I have never felt that with anyone before and by that I know how incredible you are.</p></div>
+    <div class="reason-card"><span class="r-num">12</span><p>You are my calm. You are my peace. When everything around me is loud, you are the quiet that makes it okay.</p></div>
+    <div class="reason-card"><span class="r-num">13</span><p>You are my home. You brought love and peace to my heart and I carry that with me everywhere I go.</p></div>
+    <div class="reason-card"><span class="r-num">14</span><p>My day only truly starts when I hear from you. That is just the truth.</p></div>
+    <div class="reason-card"><span class="r-num">15</span><p>I daydream about you constantly, even when I am supposed to be doing other things. You just live in my head rent free.</p></div>
+    <div class="reason-card"><span class="r-num">16</span><p>I look at your pictures throughout the day, on purpose, just to remind myself that you are mine.</p></div>
+    <div class="reason-card"><span class="r-num">17</span><p>Your voice. Even just hearing it brings me comfort in a way I cannot explain properly.</p></div>
+    <div class="reason-card"><span class="r-num">18</span><p>How naturally everything between us happened. Nothing was ever forced. It was always just easy and real.</p></div>
+    <div class="reason-card"><span class="r-num">19</span><p>You make the distance and the wait completely worth it. Every single day of it.</p></div>
+    <div class="reason-card"><span class="r-num">20</span><p>You make me want to work harder, not just for myself but to make everything we have planned actually happen.</p></div>
+    <div class="reason-card"><span class="r-num">21</span><p>Your blue eyes. I could write a whole separate list and still not do them justice.</p></div>
+    <div class="reason-card"><span class="r-num">22</span><p>Your beauty, inside and out, completely and without exception.</p></div>
+    <div class="reason-card"><span class="r-num">23</span><p>How you push through hard times even when it is difficult. You are stronger than you know and I am so proud of you.</p></div>
+    <div class="reason-card"><span class="r-num">24</span><p>The way you support me. You are my backbone and I do not take that lightly for even a second.</p></div>
+    <div class="reason-card"><span class="r-num">25</span><p>How you are not just my girlfriend but my best friend. The person I want to tell everything to, good and bad, big and small.</p></div>
+    <div class="reason-card"><span class="r-num">26</span><p>How you complete me in every way. My soul and my heart. You fill every part I did not even know was missing.</p></div>
+    <div class="reason-card"><span class="r-num">27</span><p>The way you treat me. I have never been this happy in my life and that is because of you.</p></div>
+    <div class="reason-card"><span class="r-num">28</span><p>How you cook. I am genuinely amazed by it and I cannot wait to eat everything you make one day.</p></div>
+    <div class="reason-card"><span class="r-num">29</span><p>The way I fall deeper in love with you with every single moment that passes. It never slows down. It only gets more.</p></div>
+    <div class="reason-card"><span class="r-num">30</span><p>You. Just you. Everything that you are, everything that you do, everything that you will be. All of it, always.</p></div>
+  </div>
+
+  <p class="reasons-ending fade-up">and I love everything about you limitlessly, not just these 30 things. ♡</p>
+</section>
+
+
+    <p class="reasons-ending fade-up">and I love everything about you limitlessly, not just these 30 things. ♡</p>
+</section>
+
+
 <section id="future">
   <div class="future-inner">
     <p class="s-eye">What comes after the distance</p>
     <h2 class="s-title fade-up">Every place we'll <em style="font-style:italic;color:var(--blush)">wander</em></h2>
-    <p class="s-sub fade-up">Adventures already decided — just waiting for the day we share the same ground.</p>
+    <p class="s-sub fade-up">Adventures already decided, just waiting for the day we share the same ground.</p>
 
     <div class="places-grid">
       <div class="place-card fade-up">
         <span class="place-emoji">🕌</span>
         <div class="place-name">Saudi Arabia</div>
-        <p class="place-note">Our first trip — Umrah or Hajj together. The most meaningful first destination we could share.</p>
+        <p class="place-note">Our first trip Umrah or Hajj together. The most meaningful first destination we could share.</p>
       </div>
       <div class="place-card fade-up">
         <span class="place-emoji">🏝️</span>
@@ -700,12 +730,12 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.4rem 3rem;display:
       <div class="place-card fade-up">
         <span class="place-emoji">🌊</span>
         <div class="place-name">Amalfi Coast</div>
-        <p class="place-note">Cliffs, pasta, and the most golden sunsets I've ever imagined — with you.</p>
+        <p class="place-note">Cliffs, pasta, and the most golden sunsets I've ever imagined with you.</p>
       </div>
       <div class="place-card fade-up">
         <span class="place-emoji">🇪🇸</span>
         <div class="place-name">Spain</div>
-        <p class="place-note">Colour, warmth, architecture — exploring every corner hand in hand.</p>
+        <p class="place-note">Colour, warmth, architecture exploring every corner hand in hand.</p>
       </div>
       <div class="place-card fade-up">
         <span class="place-emoji">🇹🇷</span>
@@ -715,7 +745,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.4rem 3rem;display:
       <div class="place-card fade-up">
         <span class="place-emoji">🌆</span>
         <div class="place-name">Dubai</div>
-        <p class="place-note">Global Village · Atlantis · Ferrari World · Ski Dubai · Yas — all of it, ours.</p>
+        <p class="place-note">Global Village, Atlantis, Ferrari World, Ski Dubai, Yas. All of it, ours.</p>
       </div>
       <div class="place-card fade-up">
         <span class="place-emoji">🍫</span>
@@ -724,7 +754,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.4rem 3rem;display:
       </div>
       <div class="place-card fade-up">
         <span class="place-emoji">🏔️</span>
-        <div class="place-name">Georgia — The Canyons</div>
+        <div class="place-name">Georgia The Canyons</div>
         <p class="place-note">Hiking up, picnic at the top, and looking down at the whole world together.</p>
       </div>
       <div class="place-card fade-up">
@@ -780,17 +810,17 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.4rem 3rem;display:
         <div class="bl-item"><span class="bl-num">40</span>Thumbprint painting on canvas</div>
         <div class="bl-item"><span class="bl-num">41</span>Making Italian bracelets</div>
         <div class="bl-item"><span class="bl-num">42</span>Slime date</div>
-        <div class="bl-item"><span class="bl-num">43</span>Get married in a courthouse — secretly 🤫</div>
+        <div class="bl-item"><span class="bl-num">43</span>Get married in a courthouse secretly 🤫</div>
         <div class="bl-item"><span class="bl-num">44</span>Floating lanterns</div>
         <div class="bl-item"><span class="bl-num">45</span>Amalfi Coast trip</div>
-        <div class="bl-item"><span class="bl-num">46</span>Ayoshima — Japan cat island</div>
+        <div class="bl-item"><span class="bl-num">46</span>Ayoshima Japan cat island</div>
         <div class="bl-item"><span class="bl-num">47</span>Watch Lady &amp; the Tramp (1955)</div>
         <div class="bl-item"><span class="bl-num">48</span>Pizza baking date</div>
         <div class="bl-item"><span class="bl-num">49</span>Cake baking date</div>
         <div class="bl-item"><span class="bl-num">50</span>Lego building date</div>
         <div class="bl-item"><span class="bl-num">51</span>Coded closet with a screen to pick outfits</div>
       </div>
-      <p class="bl-more">— and so many more ideas to come ♡</p>
+      <p class="bl-more">and so many more ideas to come ♡</p>
     </div>
 
     <!-- ANNIVERSARY COUNTDOWN -->
@@ -802,7 +832,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.4rem 3rem;display:
         <div class="anniv-cd-block"><span class="anniv-cd-num" id="a-m">?</span><span class="anniv-cd-lbl">Mins</span></div>
         <div class="anniv-cd-block"><span class="anniv-cd-num" id="a-s">?</span><span class="anniv-cd-lbl">Secs</span></div>
       </div>
-      <p style="font-size:.65rem;color:var(--beige);opacity:.35;margin-top:1rem;font-style:italic;text-align:center;">Until our 1 year anniversary — 28 September 2026, Austria time ♡</p>
+      <p style="font-size:.65rem;color:var(--beige);opacity:.35;margin-top:1rem;font-style:italic;text-align:center;">Until our 1 year anniversary 28 September 2026, Austria time ♡</p>
     </div>
 
   </div>
@@ -814,9 +844,9 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.4rem 3rem;display:
   <div class="heart-particles" id="hearts"></div>
   <p class="end-eye">Distance means nothing when someone means everything</p>
   <h2 class="end-main">"Until distance<br>becomes a memory."</h2>
-  <p class="end-sub">With every thought, every prayer, every 3am — for you, always.</p>
+  <p class="end-sub">With every thought, every prayer, every 3am for you, always.</p>
   <br><br>
-  <p class="end-name">Dashuria Ime — my home, my peace, my everything ❤️</p>
+  <p class="end-name">Dashuria Ime my home, my peace, my everything ❤️</p>
 </section>
 
 <script>
@@ -853,7 +883,7 @@ function checkPass(){
     lockError.classList.remove('show');
   } else {
     lockInput.value='';
-    lockError.textContent='that\'s not right, baby — try again ♡';
+    lockError.textContent='that\'s not right, baby try again ♡';
     lockError.classList.add('show');
     lockInput.style.borderColor='rgba(196,99,122,.7)';
     setTimeout(()=>{lockInput.style.borderColor='';lockError.classList.remove('show');},2500);
@@ -890,7 +920,28 @@ function drawStars(t){
   requestAnimationFrame(drawStars);
 }drawStars(0);
 
-// TIMEZONES
+// TOGETHER TIMER counting from 16 March 2025, Austria time (CET = UTC+1)
+const TOGETHER_START = new Date('2025-03-16T00:00:00+01:00');
+function updateTogether(){
+  const diff = new Date() - TOGETHER_START;
+  const totalSecs = Math.floor(diff / 1000);
+  const d = Math.floor(totalSecs / 86400);
+  const h = Math.floor((totalSecs % 86400) / 3600);
+  const m = Math.floor((totalSecs % 3600) / 60);
+  const s = totalSecs % 60;
+  const yrs = Math.floor(d / 365);
+  const months = Math.floor((d % 365) / 30);
+  const days = d % 30;
+  let str = '';
+  if(yrs > 0) str += `${yrs} year${yrs>1?'s':''}, `;
+  if(months > 0) str += `${months} month${months>1?'s':''}, `;
+  str += `${days} day${days!==1?'s':''}, ${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  document.getElementById('together-count').textContent = str;
+}
+setInterval(updateTogether, 1000);
+updateTogether();
+
+
 function updateTZ(){
   const now=new Date(),o={hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false};
   document.getElementById('tz-kl').textContent=now.toLocaleTimeString('en-US',{...o,timeZone:'Asia/Kuala_Lumpur'});
@@ -920,7 +971,7 @@ function updateAnnivCD(){
 }
 setInterval(updateAnnivCD,1000);updateAnnivCD();
 
-// LEAFLET MAP — real world map with animated plane
+// LEAFLET MAP real world map with animated plane
 (function initMap(){
   // Load Leaflet JS dynamically to ensure it's ready
   const script = document.createElement('script');
@@ -939,7 +990,7 @@ setInterval(updateAnnivCD,1000);updateAnnivCD();
       doubleClickZoom: false,
     });
 
-    // Dark romantic tiles — no API key needed
+    // Dark romantic tiles no API key needed
     L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}{r}.png', {
       subdomains: 'abcd',
       maxZoom: 19
@@ -1067,9 +1118,9 @@ gsap.timeline()
   .to('.hero-subtitle',{opacity:1,y:0,duration:.9,            ease:'power3.out'},'-=.8')
   .to('.hero-sub',     {opacity:1,y:0,duration:1,             ease:'power3.out'},'-=.7')
   .to('.timezones',    {opacity:1,y:0,duration:.8,            ease:'power3.out'},'-=.6')
+  .to('#together-wrap',{opacity:1,y:0,duration:.7,            ease:'power3.out'},'-=.5')
   .to('#countdown',    {opacity:1,y:0,duration:.8,            ease:'power3.out'},'-=.6')
-  .to('#cd-cap',       {opacity:.45,y:0,duration:.6,          ease:'power3.out'},'-=.5')
-  .to('.hero-btn',     {opacity:1,y:0,duration:.8,            ease:'power3.out'},'-=.5');
+  .to('#cd-cap',       {opacity:.45,y:0,duration:.6,          ease:'power3.out'},'-=.5');
 
 gsap.utils.toArray('.fade-up').forEach(el=>{
   gsap.to(el,{opacity:1,y:0,duration:.95,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}});
